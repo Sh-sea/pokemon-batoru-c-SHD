@@ -1,0 +1,59 @@
+#ifndef GAME_H
+#define GAME_H
+#define NAME_LENGTH 32
+
+typedef struct {
+    char atkName[NAME_LENGTH];
+    char defName[NAME_LENGTH];
+    double multiplier;
+} TypeEffect;
+
+typedef struct {
+    char name[NAME_LENGTH];
+    TypeEffect effects[19];
+} Type;
+
+typedef enum {
+    PHYSICAL,
+    SPECIAL
+} MoveCategory;
+
+typedef struct {
+    char name[NAME_LENGTH];
+    Type type;
+    MoveCategory category;
+    double power;
+    int range;
+} Move;
+
+typedef struct {
+    int x;
+    int y;
+} Position;
+
+typedef struct {
+    char name[NAME_LENGTH];
+    Type types[2];
+    int maxHP;
+    double currentHP;
+    int attack;
+    int defense;
+    int spAtk;
+    int spDef;
+    int speed;
+    Move moves[4];
+} Pokemon;
+
+typedef struct {
+    char name[NAME_LENGTH];
+    Pokemon Pokemons[6];
+    int currentIndex;
+    Position position;
+} Player;
+
+typedef struct {
+    int roundNumber;
+    char summary[256];
+} RoundLog;
+
+#endif // GAME_H
