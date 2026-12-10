@@ -31,18 +31,8 @@ int main(void) {
     
     } else {
 
-        // Testing the names and locations of the players
-        printf("%s (%d,%d) | %s (%d,%d)\n", 
-            Player1.name, Player1.position.x, Player1.position.y,
-            Player2.name, Player2.position.x, Player2.position.y);
-
-        // Printing the names of the Player's Pokemons
-        for (int i = 0; i < 6; i++) {
-            printf("%d. %-15s | %s\n", 
-                i + 1, 
-                Player1.Pokemons[i].name, 
-                Player2.Pokemons[i].name);
-        }
+       // Display the initial game board
+        printBoard(&Player1, &Player2);
     }
    
      // Free the dynamically allocated memory for Pokemons
