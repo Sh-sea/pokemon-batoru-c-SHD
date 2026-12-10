@@ -56,4 +56,6 @@ typedef struct {
     char summary[256];
 } RoundLog;
 
+int initializeTypes(Type types[18]);
+
 #endif // GAME_H
