@@ -58,4 +58,6 @@ typedef struct {
 
 int initializeTypes(Type types[18]);
 
+Move *initializeMoves(Type types[18], int *moveCount);
+
 #endif // GAME_H
