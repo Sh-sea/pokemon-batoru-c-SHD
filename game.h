@@ -62,4 +62,6 @@ Move *initializeMoves(Type types[18], int *moveCount);
 
 Pokemon *initializePokemons(Type types[18], Move *moves, int moveCount, int *pokemonCount);
 
+int initialize(Type types[18], Move **moves,int *moveCount, Pokemon **pokemons, int *pokemonCount, Player *p1, Player *p2);
+
 #endif // GAME_H
