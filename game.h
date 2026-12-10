@@ -60,4 +60,6 @@ int initializeTypes(Type types[18]);
 
 Move *initializeMoves(Type types[18], int *moveCount);
 
+Pokemon *initializePokemons(Type types[18], Move *moves, int moveCount, int *pokemonCount);
+
 #endif // GAME_H

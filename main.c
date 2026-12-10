@@ -5,7 +5,10 @@
 int main(void) {
     Type types[18];
     int moveCount;
+    int pokemonCount;
+    
 
+    // Load types from the file
     if (!initializeTypes(types)) {
         printf("Failed to initialize types.\n");
         return 1;
@@ -19,15 +22,34 @@ int main(void) {
         return 1;
     }
 
-    // Test the number of moves loaded
-    printf("Moves: %d\n", moveCount);
+    // Load Pokemons from the file dynamically
+    Pokemon *pokemons = initializePokemons(types, moves, moveCount, &pokemonCount);
 
-    // Test for the first move loaded
-    printf("%s -> %s: %.1f, range: %d\n", 
-        moves[0].name, 
-        moves[0].type.name, 
-        moves[0].power, 
-        moves[0].range);
+    if (pokemons == NULL) {
+        printf("Failed to initialize Pokemons.\n");
+        free(moves); // Free the moves memory before exiting
+        return 1;
+    }
+
+    // Test the number of Pokemons loaded
+    printf("Pokemons: %d\n", pokemonCount);
+
+    // Test for the first Pokemon loaded
+    Pokemon *first = &pokemons[0];
+
+    printf("%s %s/%s HP %.0f/%d\n", 
+        first->name, 
+        first->types[0].name, 
+        first->types[1].name, 
+        first->currentHP, 
+        first->maxHP);
+
+    for (int i = 0; i < 4; i++) {
+        printf("%s\n", first->moves[i].name);
+    }
+
+     // Free the dynamically allocated memory for Pokemons
+    free(pokemons);
 
     // Free the dynamically allocated memory for moves
     free(moves); 
