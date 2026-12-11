@@ -31,13 +31,11 @@ int main(void) {
     
     } else {
 
-      // Commit 7 test, Play a round and show the result.  
-      RoundLog log;
-      ok = playRound(&Player1, &Player2, &log, 1);
-      if (ok) {
-        printf("Round %d: %s\n", log.roundNumber, log.summary);
-        printBoard(&Player1, &Player2);
-      } 
+      if (!ok) {
+        printf("Initialization failed.\n");
+    } else {
+        ok = game(&Player1, &Player2);
+        }
     }
     
    

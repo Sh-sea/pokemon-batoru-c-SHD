@@ -72,4 +72,6 @@ double applyDamage(Player *attacker, Player *defender, Move *move);
 
 int playRound(Player *p1, Player *p2, RoundLog *log, int number);
 
+int game(Player *p1, Player *p2);
+
 #endif // GAME_H

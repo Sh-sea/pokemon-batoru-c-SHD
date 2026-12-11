@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include "game.h"
 
 int initialize(Type types[18],
@@ -10,6 +11,9 @@ int initialize(Type types[18],
                int *pokemonCount,
                Player *p1,
                Player *p2) {
+
+    // Start the random number generation once at the beginning of the game.
+    srand((unsigned int)time(NULL));            
 
     // Load Pokemon types from the file
     if (!initializeTypes(types)) {
