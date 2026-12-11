@@ -74,4 +74,7 @@ int playRound(Player *p1, Player *p2, RoundLog *log, int number);
 
 int game(Player *p1, Player *p2);
 
+void freeMemory(Move *moves, Pokemon *pokemons);
+
+
 #endif // GAME_H

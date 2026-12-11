@@ -26,24 +26,15 @@ int main(void) {
         &Player1, 
         &Player2);
 
-    if (!ok) {
-        printf("Initialization failed.\n");
-    
-    } else {
-
-      if (!ok) {
-        printf("Initialization failed.\n");
-    } else {
+    if (ok){
         ok = game(&Player1, &Player2);
-        }
+    } else {
+        printf("Failed to initialize the game.\n");
     }
+
+    // Free the memory allocated by initializePokemons() and initializeMoves()
+    freeMemory(Moves, Pokemons);
     
-   
-     // Free the dynamically allocated memory for Pokemons
-    free(Pokemons);
-
-    // Free the dynamically allocated memory for moves
-    free(Moves); 
-
     return !ok;
-}
+
+    }

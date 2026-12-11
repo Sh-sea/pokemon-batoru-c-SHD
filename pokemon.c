@@ -27,7 +27,7 @@ Pokemon *initializePokemons(Type types[18], Move *moves, int moveCount, int *pok
     }
 
     if (count == 0) {
-        printf("Error: No Pokemons found in pokemons.txt\n");
+        printf("Error: No Pokemons found in pokemon.txt\n");
         fclose(file);
         return NULL;
     }
