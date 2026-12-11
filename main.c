@@ -31,9 +31,15 @@ int main(void) {
     
     } else {
 
-       // Display the initial game board
+      // Commit 7 test, Play a round and show the result.  
+      RoundLog log;
+      ok = playRound(&Player1, &Player2, &log, 1);
+      if (ok) {
+        printf("Round %d: %s\n", log.roundNumber, log.summary);
         printBoard(&Player1, &Player2);
+      } 
     }
+    
    
      // Free the dynamically allocated memory for Pokemons
     free(Pokemons);

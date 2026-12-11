@@ -68,4 +68,8 @@ int calculateDistance(Position a, Position b);
 
 void printBoard(Player *p1, Player *p2);
 
+double applyDamage(Player *attacker, Player *defender, Move *move);
+
+int playRound(Player *p1, Player *p2, RoundLog *log, int number);
+
 #endif // GAME_H
